@@ -1,6 +1,6 @@
 <?php
 ini_set('display_errors','0');error_reporting(E_ALL);
-header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');
+header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');
 ini_set("session.use_strict_mode","1");ini_set("session.use_only_cookies","1");session_set_cookie_params(['httponly'=>true,'secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off','samesite'=>'Strict']);session_start();
 require __DIR__.'/logic.php';
 class ApiError extends Exception {public $status;function __construct($status,$message){parent::__construct($message);$this->status=$status;}}
