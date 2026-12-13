@@ -1,0 +1,9 @@
+<?php
+require __DIR__.'/../api/logic.php';
+function check($v,$m){if(!$v)throw new Exception($m);}
+$count=0;foreach([3,4,6,8,10] as $n)foreach(['easy','normal','hard'] as $d)foreach(['snow','aurora','gifts'] as $m)for($k=0;$k<20;$k++){[$b,$s]=generate($n,$d,$m);check(count(array_unique($b))===$n*$n,'permutation');check($b!==goal($n),'not solved');foreach($s as $i){$b=slide($b,$n,$i);check($b!==null,'legal');}check($b===goal($n),'reverse path');$count++;}
+$b=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,0,15];check(slide($b,4,12)===null,'reject');check(slide($b,4,15)===goal(4),'solved');check(!in_array(4,neighbors([1,2,3,0,4,5,6,7,8,9,10,11,12,13,14,15],4),true),'no wrap');check(estimate([])['difficulty']==='easy','cold start');echo "PASS $count generated PHP boards and exact fixture boundaries\n";
+
+$eligible=[['size'=>4,'status'=>'complete','assisted'=>0,'seconds'=>20,'moves'=>8],['size'=>4,'status'=>'complete','assisted'=>0,'seconds'=>25,'moves'=>10],['size'=>4,'status'=>'complete','assisted'=>0,'seconds'=>30,'moves'=>9]];
+$excluded=[['size'=>4,'status'=>'abandoned','assisted'=>0,'seconds'=>999,'moves'=>999],['size'=>4,'status'=>'complete','assisted'=>1,'seconds'=>999,'moves'=>999],['size'=>6,'status'=>'complete','assisted'=>0,'seconds'=>999,'moves'=>999]];
+check(estimate($eligible)===estimate(array_merge($excluded,$eligible)),'excluded games preserve prediction');check(estimate($eligible)['sample']===3,'three eligible');check(!canAdvanceStory('forest','rescue',false),'incomplete mission rejected');check(canAdvanceStory('forest','rescue',true),'completed mission accepted');check(!canAdvanceStory('forest','deliver',true),'wrong branch rejected');check(nextPlayer(1,2,null)===1&&nextPlayer(1,2,1)===2&&nextPlayer(1,2,2)===1,'turn alternation');echo "PASS proposal eligibility, story prerequisites and turn alternation (pure PHP)\n";
