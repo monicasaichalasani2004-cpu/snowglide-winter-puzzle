@@ -2,7 +2,7 @@
 require __DIR__.'/bootstrap.php';
 $db=null;
 try {
- $method=$_SERVER['REQUEST_METHOD'];$action=$_GET['action']??'state';$a=[];
+ $method=$_SERVER['REQUEST_METHOD'];$action=$_GET['action']??'state';if(!is_string($action))reject(400,'Invalid action.');$a=[];
  if($method==='POST'){$raw=file_get_contents('php://input');if(strlen($raw)>8192)reject(413,'Request too large.');$a=json_decode($raw,true);if(!is_array($a)||json_last_error()!==JSON_ERROR_NONE)reject(400,'Malformed JSON.');if(!hash_equals($_SESSION['csrf']??'missing',$_SERVER['HTTP_X_CSRF_TOKEN']??''))reject(403,'Invalid session token. Refresh the page.');}
  elseif($method!=='GET')reject(405,'Method not allowed.');
  if($action==='token'&&$method==='GET'){$_SESSION['csrf']=$_SESSION['csrf']??bin2hex(random_bytes(24));respond(['token'=>$_SESSION['csrf']]);}
