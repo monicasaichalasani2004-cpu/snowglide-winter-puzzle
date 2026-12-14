@@ -1,0 +1,22 @@
+PASS 22625 assertions across 900 generated boards, reverse paths, boundaries, cold start and adaptation
+4x4, 10,000 calls: direct 1.01 ms, full scan 3.98 ms (local, warmup/order noise)
+10x10, 10,000 calls: direct 1.24 ms, full scan 13.60 ms (local, warmup/order noise)
+PASS proposal anchor: tile 13 rejected, tile 15 solves; abandoned/assisted/other-size/older rows do not change estimate
+PASS 900 generated PHP boards and exact fixture boundaries
+PASS proposal eligibility, story prerequisites and turn alternation (pure PHP)
+{ holdout: 3, predicted: 82.33, baseline: 192, actual: 60 }
+{ holdout: 5, predicted: 69, baseline: 192, actual: 57 }
+Synthetic replay only: MAE model 17.165 baseline 133.5 sample 2
+No syntax errors detected in api/logic.php
+No syntax errors detected in api/scores_list.php
+No syntax errors detected in api/bootstrap.php
+No syntax errors detected in api/index.php
+No syntax errors detected in api/scores_save.php
+PASS 10 viewport/board combinations, illegal move, keyboard move, reset, no page overflow
+PASS preview timeout, failure status, night theme, reduced motion
+PASS no uncaught browser errors
+PASS 10 viewport/board combinations, illegal move, keyboard move, reset, no page overflow
+PASS preview timeout, failure status, night theme, reduced motion
+PASS no uncaught browser errors
+
+Codd MySQL, actual two-client database actions, audio playback and video: NOT verified.
