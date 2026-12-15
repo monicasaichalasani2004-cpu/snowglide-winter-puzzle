@@ -1,11 +1,12 @@
 """Local UI-only test: injected source and explicit simulated 503 API response; no database."""
 from pathlib import Path
+import os,re
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']); page=b.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- import base64
- html=(root/'index.html').read_text();html=html.replace('<link rel="stylesheet" href="assets/style.css">','<style>'+ (root/'assets/style.css').read_text()+'</style>');html=html.replace('<script src="assets/logic.js" defer></script>','').replace('<script src="assets/app.js" defer></script>','');page.set_content(html);page.evaluate("window.fetch=async()=>new Response(JSON.stringify({ok:false,error:'Test database unavailable'}),{status:503})");page.add_script_tag(content=(root/'assets/logic.js').read_text());page.add_script_tag(content=(root/'assets/app.js').read_text());page.wait_for_timeout(300)
+ b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']); page=b.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ import os,re
+ html=(root/'index.html').read_text();html=re.sub(r'<link rel="stylesheet" href="assets/style.css[^"]*">',lambda _: '<style>'+ (root/'assets/style.css').read_text()+'</style>',html);html=re.sub(r'<script src="assets/(logic|app).js[^"]*" defer></script>','',html);page.set_content(html);page.evaluate("window.fetch=async()=>new Response(JSON.stringify({ok:false,error:'Test database unavailable'}),{status:503})");page.add_script_tag(content=(root/'assets/logic.js').read_text());page.add_script_tag(content=(root/'assets/app.js').read_text());page.wait_for_timeout(300)
  for w in [390,1440]:
   page.set_viewport_size({'width':w,'height':900})
   for n in [3,4,6,8,10]:

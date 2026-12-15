@@ -3,3 +3,10 @@
 body[data-motion="reduce"] *,body[data-motion="reduce"] *::before,body[data-motion="reduce"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 
 .trend-row{display:grid;grid-template-columns:minmax(0,1fr) 3rem;align-items:center;gap:.5rem;margin:.4rem 0}.trend-bar{display:block;height:.55rem;background:#158779;border-radius:.3rem}.trend-row small{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Account feedback stays next to the controls at every viewport. */
+.account-feedback{flex:1 0 100%;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+#auth-message,#server-status{overflow-wrap:anywhere;margin:6px 0;font-size:13px;color:var(--ink)}
+#auth-message[data-error=true],#server-status[data-error=true]{border-left:3px solid var(--gold);padding-left:10px;font-weight:650}
+#auth[aria-busy=true]{opacity:.8}#auth button:disabled{cursor:wait}
+@media(max-width:420px){.account form{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.account form label{grid-column:1/-1}.account form input{width:100%}.account form button{width:100%;padding:8px 6px}}

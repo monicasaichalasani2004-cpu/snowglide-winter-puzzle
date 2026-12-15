@@ -1,241 +1,76 @@
-# ❄️ SNOWGLIDE — A Festive Adaptive Fifteen Puzzle
+# SNOWGLIDE — A Festive Adaptive Fifteen Puzzle
 
-**CSC 6370 – Web Programming | Project 03 | Winter 2026**
+**Version:** Santa’s Workshop – Adaptive Play. **Track:** CSC 6370 (Graduate).
 
-**Version:** Santa’s Workshop – Adaptive Play  
-**Academic Track:** Graduate
+**Team:** Monica Sai Chalasani and Thirunavukkarasu Palaniappa.
 
-## Project Overview
+**Proposal repository:** https://github.com/monicasaichalasani2004-cpu/snowglide-winter-puzzle
 
-Snowglide is an interactive, winter-themed sliding puzzle application that combines traditional fifteen-puzzle mechanics with adaptive difficulty, festive visuals, personalized gameplay, strategic assistance, interactive storytelling and multiplayer collaboration.
+**Planned ownership (from proposal, not proof of completed contributions):** Monica — visual design, controls, accessibility, story screens, UI testing; Thirunavukkarasu — PHP APIs, database, authentication, session security and server testing; both — adaptive difficulty, gifts, magic, social features, integration and presentation. Record actual contributions after review and testing.
+CSC 6370 Web Programming · Project 03 · Winter 2026 · Graduate feature track
 
-The application provides an engaging puzzle-solving experience while tracking player performance and recommending suitable difficulty levels based on completed games.
+A festive adaptive sliding puzzle with three original vector scenes (Snowy Village, Northern Lights, Gift Workshop). Default 4×4; 3×3, 6×6, 8×8 and 10×10 are also available. The uploaded proposal explicitly selects Santa’s Workshop and the Snowglide project name.
 
-## Team Members
+**Release status:** local source and logic/UI tests available; Codd MySQL, real account-to-account integration, final Git history, team attribution and video must be verified by the team. No live links or process history have been invented. Do not submit the package as a substitute for the required individual three-link text file.
 
-| Team Member | GitHub | Primary Responsibilities |
-|---|---|---|
-| Monica Sai Chalasani | [monicasaichalasani2004-cpu](https://github.com/monicasaichalasani2004-cpu) | Frontend, visual design, puzzle controls, accessibility, story interface and UI testing |
-| Thirunavukkarasu Palaniappa | [thiruna31](https://github.com/thiruna31) | Backend, PHP APIs, MySQL database, authentication, session security and server-side testing |
+## Play and architecture
 
-Shared responsibilities include adaptive difficulty, rewards, strategic magic, social features, system integration and project presentation.
+- Guest: New puzzle, legal tile slides, hint, 3-second preview, reset, abandonment and completion; everything lives in current page memory. Guest results are never sent or synchronized later.
+- Signed-in: PHP owns the board, run lifecycle, revision, earned magic, progress, preferences, friendships and rankings. Browser renders the latest acknowledged state. Every legal saved move is posted to PHP; the final validated move atomically completes the run, awards resources and records an event. Client never supplies moves, time, player or winning status.
+- Server ranking: comparable size, scene, difficulty, assisted/unassisted groups; moves, elapsed seconds, finish timestamp and run ID ascending. Shared puzzle completions belong to the owner; collaborators are not individually ranked. The time includes wall-clock time during previews and network waiting. A reset starts a new timer on the same run; prior assistance remains recorded for ranking/adaptive eligibility.
+- Shuffle: start at goal, choose an adjacent tile, then continue in the same row/column up to three slides as long as each step remains legal. Avoid immediate reversal between chains. The stored inverse indices are a legal solution, not an optimal solution. Difficulty sets depth (6/14/26, size and scene adjustments); depth is not proven shortest distance. Scene modes also change depth.
+- Skill: last three **completed, unassisted 4×4** records, newest completion first. Normalize effort `(seconds + 2*moves) / 16`. Exclude abandoned, assisted and non-4×4 records before limiting to three. Mean below 6 → hard; below 15 → normal; otherwise easy. Cold start → easy. Manual difficulty overrides the recommendation. This is an interpretable heuristic, not a trained ML model. Prediction is expected effort on requested size; baseline is fixed normalized effort 12. See tests/prediction_replay.js for a clearly labeled synthetic comparison, then repeat with actual sanitized records.
+- Difficulty allowances: easy 3 hints/2 previews, normal 2/1, hard 1/1. Hint is a greedy Manhattan-distance suggestion, not a guaranteed solution. Earn 3 magic at completion; spend 1 on a hint or 2 on a preview. Server rejects insufficient balances and stale revisions. Magic may be spent on any active owned board; ordinary allowance is independent.
+- Theme: saved palette, accent, scene, motion and sound permission, auto changes from day to night when completed history recommends hard; manual day/night wins. Audio is an original synthesized sequence, user-started and stoppable; the beat accelerates with moves. Victory sound occurs only if audio enabled. Reduced motion suppresses CSS animation.
+- Story: forest/village choices persist; branch challenges configure mode, size and difficulty. Completing the corresponding tagged story mission unlocks the subsequent rescue/deliver choice; unrelated completed games do not count. Resume branch puzzle starts the tracked branch mission with its settings.
+- Social: request friendship and accept by entering sender username from the recipient account. Invite accepted friend to an active owned puzzle. The second client opens the challenge and polls every 2.5 s. Owner-first alternating turns, revision comparison and row locks reject stale and out-of-turn moves; collaborator cannot reset/spend/abandon/invite. Gift sharing is public to signed-in players; unearned gifts cannot be shared.
 
-The responsibilities above reflect the proposed team allocation. Actual contributions are documented through GitHub commits, testing evidence and the development journal.
-
-## Project Objectives
-
-- Develop a responsive and accessible winter-themed sliding puzzle.
-- Implement solvable puzzle generation and legal tile movements.
-- Provide personalized difficulty recommendations.
-- Store player progress using PHP and MySQL.
-- Support interactive storytelling, achievements and collaborative gameplay.
-- Demonstrate secure full-stack web application development.
-
-## Key Features
-
-### Puzzle Gameplay
-
-- Default 4×4 fifteen-puzzle board.
-- Additional board sizes: 3×3, 6×6, 8×8 and 10×10.
-- Solvable puzzle shuffling.
-- Legal adjacent tile movements.
-- Move counter and elapsed timer.
-- Keyboard and pointer controls.
-- Reset and new-game functionality.
-- Limited hints and image previews.
-
-### Winter Scenes
-
-Snowglide includes three locally bundled vector illustrations:
-
-- Snowy Village
-- Northern Lights
-- Gift Workshop
-
-Each scene provides a distinct festive puzzle-solving experience.
-
-## Santa’s Workshop Requirements
-
-| ID | Requirement | Implementation |
-|---|---|---|
-| S1 | Adaptive Play | Performance-based difficulty recommendations |
-| S2 | Dynamic Mechanics | Multiple board sizes, legal moves and solvable shuffling |
-| S3 | Audio-Visual Experience | Interactive animations, timer and synthesized music |
-| S4 | Celebrations | Victory effects and completion sounds |
-| S5 | Progress and Analytics | Game history, leaderboard and performance statistics |
-| S6 | Assistance | Limited hints, timed previews and difficulty-based allowances |
-
-## Graduate Features
-
-| ID | Feature | Implementation |
-|---|---|---|
-| G1 | Advanced Festive Themes | Custom palettes, day/night modes and accessibility preferences |
-| G2 | Comprehensive Gifts | Achievements, collectible rewards and gift sharing |
-| G3 | Strategic Magic | Earn and spend magic resources for assistance |
-| G4 | Interactive Christmas Story | Branching story choices and puzzle-based progression |
-| G5 | Advanced Social Features | Friend requests, shared challenges and collaborative solving |
-| G6 | Predictive Analytics | Historical performance analysis and difficulty recommendations |
-
-## Adaptive Difficulty
-
-Snowglide evaluates the player's last three completed, unassisted 4×4 puzzle sessions.
-
-The performance score is calculated using:
-
-`Normalized Effort = (Elapsed Seconds + 2 × Moves) / 16`
-
-| Average Normalized Effort | Recommended Difficulty |
-|---|---|
-| Below 6 | Hard |
-| 6 to below 15 | Normal |
-| 15 or above | Easy |
-
-Players without sufficient history receive an easy recommendation initially. Players may also manually select a difficulty.
-
-Abandoned games, assisted games and non-4×4 games are excluded from the adaptive history.
-
-The recommendation system uses an interpretable performance heuristic rather than a trained machine-learning model.
-
-## Strategic Magic and Rewards
-
-Players earn magic resources by completing validated puzzle sessions.
-
-| Action | Magic |
-|---|---:|
-| Complete a puzzle | +3 |
-| Purchase a hint | −1 |
-| Purchase an image preview | −2 |
-
-Ordinary assistance allowances depend on the selected difficulty.
-
-| Difficulty | Hints | Previews |
-|---|---:|---:|
-| Easy | 3 | 2 |
-| Normal | 2 | 1 |
-| Hard | 1 | 1 |
-
-The server validates resource balances, puzzle ownership and session revisions before processing magic transactions.
-
-## Interactive Christmas Story
-
-The story mode allows players to make branching decisions and complete corresponding puzzle challenges.
-
-Story progression depends on completing the required mission rather than unrelated puzzle sessions. Player choices and progression are designed to persist through the database.
-
-## Social and Collaborative Gameplay
-
-Registered players can:
-
-- Send and accept friend requests.
-- Invite friends to active puzzles.
-- Participate in turn-based collaborative solving.
-- Share earned gifts.
-- Compare leaderboard performance.
-
-Server-side ownership checks, revision validation and transaction locking protect collaborative puzzle state.
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Semantic application structure |
-| CSS3 | Responsive layout, winter themes and animations |
-| JavaScript | Puzzle mechanics, interactions and API communication |
-| PHP | Backend APIs, authentication and server validation |
-| MySQL | Persistent application data |
-| SVG | Winter-themed puzzle illustrations |
-| Git and GitHub | Version control and team collaboration |
-| Codd | Course-assigned application and database hosting |
-
-## System Architecture
-
-The application follows a client-server architecture:
-
-**Player Input → JavaScript Puzzle Engine → PHP JSON API → MySQL Database → Updated User Interface**
-
-Guest gameplay operates in browser memory. Registered gameplay uses server-managed puzzle state, validated moves and persistent player records.
-
-The server controls game completion, rewards, score eligibility and collaborative puzzle revisions.
-
-## Project Structure
-
-```text
-snowglide-winter-puzzle/
-├── index.html
-├── assets/
-│   ├── style.css
-│   ├── app.js
-│   ├── logic.js
-│   └── SVG scene illustrations
-├── api/
-│   ├── bootstrap.php
-│   ├── index.php
-│   ├── logic.php
-│   ├── scores_save.php
-│   └── scores_list.php
-├── database/
-│   └── schema.sql
-├── tests/
-├── docs/
-├── .gitignore
-├── README.md
-└── SUBMISSION_LINKS_TEMPLATE.txt
+```mermaid
+flowchart LR
+ A[HTML button / keyboard] --> B[app.js input + busy guard]
+ B --> C[logic.js legal move check]
+ C --> D[PHP API + CSRF + session]
+ D --> E[Ownership + revision + slide in logic.php]
+ E --> F[(Codd MySQL runs / profiles / gifts / events)]
+ F --> G[JSON acknowledged board]
+ G --> H[app.js render + leaderboard refresh]
 ```
 
-## Installation and Local Execution
+## Repository structure
 
-### Prerequisites
+`index.html` semantic interface; `assets/style.css` responsive layout; `assets/logic.js` pure browser functions; `assets/app.js` UI, networking and guest lifecycle; `assets/*.svg` locally bundled scene illustrations; `api/index.php` authenticated action router; `api/bootstrap.php` validation and connection; `api/logic.php` server rules; `api/scores_save.php` validated move/score eligibility; `api/scores_list.php` grouped results; `database/schema.sql` explicit InnoDB tables; `tests/` verification scripts; `docs/` rubric, release, development journal, presentation materials.
 
-- Git
-- PHP
-- Node.js
-- MySQL for database-backed functionality
-- PHP mysqli and mbstring extensions
+## Local verification
 
-### Clone the Repository
-
-```bash
-git clone https://github.com/monicasaichalasani2004-cpu/snowglide-winter-puzzle.git
-cd snowglide-winter-puzzle
-```
-
-### Start the Application
-
-```bash
+```sh
+node tests/logic.test.js
+php tests/logic.test.php
+find api -name '*.php' -exec php -l {} \;
+node --check assets/app.js
 php -S 127.0.0.1:8000
 ```
+Open http://127.0.0.1:8000 for local guest play. The container did not have mysqli, mbstring or Codd credentials; database behavior is implemented but not verified. Browser tests use injected local HTML/CSS/JS and an explicit 503 fixture, because browser navigation was blocked in this environment. They do not prove deployed assets, SQL, audio, or persistence. See `docs/local-test-results.txt` and `docs/CODD_RELEASE.md`.
 
-Open the following URL in your browser:
+## Deployment / portfolio
 
-http://127.0.0.1:8000
+Follow `docs/CODD_RELEASE.md` and the course-supported method for runtime configuration. Only use assigned Codd MySQL, never a GUI or alternate hosted database. No credentials belong in the repository. For the final README add the tested Codd URL, actual roster and contributions, sanitized screenshots and exact Git revision, then complete the feature evidence and presentation index. Keep `docs/DEVELOPMENT_JOURNAL.md` honest. See `docs/FEATURE_EVIDENCE.md` and `docs/PRESENTATION.md`.
 
-Guest gameplay can be accessed without database configuration. Registered gameplay requires a configured MySQL connection.
+### Known limitations / next steps
 
-## Database Configuration
+- No database-backed tests were executable here. Verify all SQL, account workflows, server timezone and PHP extensions on Codd before release.
+- Server stores a full board JSON per move and serializes transactions; polling is simple but costs requests and wall-clock time. No offline replay or optimistic client writes. A timed-out mutation may have committed; reopen the authoritative run before retrying.
+- Concurrent lock ordering can deadlock; PHP returns a safe error and rolls back, but no automatic deadlock retry is implemented. Production deployments would also benefit from rate limiting and account recovery.
+- The model needs real held-out data and error measurement before any claim of prediction accuracy. Leaderboards are comparable by size/mode/difficulty/assistance, not identical shuffle complexity.
+- No claim of formal accessibility conformance, browser compatibility beyond the local Chromium checks, or measured deployment performance.
+- The guide requires student-authored work and assistance attribution: review, understand, modify, and verify the generated draft yourself; use only assistance permitted by your instructor. See the journal.
 
-The application is designed to use the course-assigned Codd MySQL database.
+## Account repair release
 
-The database supports:
+Start with [START_HERE.md](START_HERE.md). Login/registration feedback is now located beside the form; the form shows pending state and prevents repeated requests. A dedicated health endpoint checks PHP session and table access. A private home-directory configuration is optional when permitted by the instructor; environment settings remain preferred. Reset retains used assistance rather than replenishing the per-board allowance. `tests/auth_ui_test.py` uses mocked responses; `tests/api_smoke.py` exercises real HTTP and optionally real MySQL using synthetic test accounts. The latter has not been run with `--database` here. The private configuration file must never enter Git. See repair results in `docs/REPAIR_TEST_RESULTS.txt`.
 
-- User accounts and profiles
-- Player preferences
-- Game sessions and puzzle states
-- Scores and leaderboards
-- Achievements and magic resources
-- Story progression
-- Friendships and collaborative challenges
-- Performance analytics
+## Team Contributions
 
-The database schema is available in `database/schema.sql`.
+- Monica Sai Chalasani: Frontend, user interface, authentication workflow and application integration.
+- Thirunavukkarasu Palaniappa: PHP backend validation, session security, puzzle logic validation, regression testing and Codd configuration.
 
-Follow `docs/CODD_RELEASE.md` for deployment and configuration instructions. Database credentials must not be committed to GitHub.
-
-## Security
-
-The application incorporates server-side security mechanisms, including:
-
-- Password hashing and verification.
-- Session-based authentication.
-- CSRF protection.
-- Prepared SQL statements.
-- Input validation
+The public Codd database connection requires further verification.

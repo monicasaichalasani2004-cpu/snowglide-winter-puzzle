@@ -1,0 +1,9 @@
+Account repair verification (local environment)
+PASS: JavaScript 22,625 assertions across 900 generated boards; proposal fixture and adaptation.
+PASS: PHP 900 generated boards; exact fixture, eligibility, story prerequisites, turn alternation.
+PASS: PHP syntax and JavaScript syntax.
+PASS: 10 viewport/board combinations (390/1440px), illegal move, keyboard move, reset, no overflow; preview timeout, outage status, night and reduced motion.
+PASS: mocked account UI: unavailable MySQL, duplicate username, wrong password, successful registration response, health check, 320px layout and no uncaught errors.
+PASS: real PHP HTTP token, guest authorization, missing CSRF rejection, simulated outage; real missing mysqli response is JSON 503.
+BLOCKED: Chromium direct localhost navigation (environment policy); browser tests inject local source and mock API responses.
+BLOCKED: real MySQL success; PHP mysqli absent, apt package index inaccessible (DNS); no assigned Codd credentials or deployed URL available. Run tests/api_smoke.py with --database on configured Codd; verify SQL rows manually. Do not interpret mocked login success as actual authentication verification.

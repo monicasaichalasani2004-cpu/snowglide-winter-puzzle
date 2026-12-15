@@ -1,6 +1,14 @@
+.DS_Store
 .env
 .env.*
-config.local.php
-.DS_Store
+!.env.example
 *.log
+config.local.php
+db_config.php
+*.sqlite
+*.sqlite3
+
 __pycache__/
+.snowglide-db.json
+snowglide_db_config.php
+*.mp4
