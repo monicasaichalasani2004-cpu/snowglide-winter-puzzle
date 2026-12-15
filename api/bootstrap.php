@@ -1,7 +1,7 @@
 <?php
 ini_set('display_errors','0');error_reporting(E_ALL);
-header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');
-ini_set('session.use_strict_mode','1');session_name('SNOWGLIDE_SESSION');
+header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');
+ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');session_name('SNOWGLIDE_SESSION');
 $cookiePath=rtrim(dirname(dirname($_SERVER['SCRIPT_NAME']??'/api/index.php')),'/').'/';
 session_set_cookie_params(['path'=>$cookiePath,'httponly'=>true,'secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off','samesite'=>'Lax']);
 if(!session_start()){http_response_code(503);echo json_encode(['ok'=>false,'error'=>'PHP session storage is unavailable. Contact your server administrator.']);exit;}

@@ -7,3 +7,8 @@ config.local.php
 db_config.php
 *.sqlite
 *.sqlite3
+
+__pycache__/
+.snowglide-db.json
+snowglide_db_config.php
+*.mp4

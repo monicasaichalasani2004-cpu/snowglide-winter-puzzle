@@ -67,3 +67,10 @@ Follow `docs/CODD_RELEASE.md` and the course-supported method for runtime config
 ## Account repair release
 
 Start with [START_HERE.md](START_HERE.md). Login/registration feedback is now located beside the form; the form shows pending state and prevents repeated requests. A dedicated health endpoint checks PHP session and table access. A private home-directory configuration is optional when permitted by the instructor; environment settings remain preferred. Reset retains used assistance rather than replenishing the per-board allowance. `tests/auth_ui_test.py` uses mocked responses; `tests/api_smoke.py` exercises real HTTP and optionally real MySQL using synthetic test accounts. The latter has not been run with `--database` here. The private configuration file must never enter Git. See repair results in `docs/REPAIR_TEST_RESULTS.txt`.
+
+## Team Contributions
+
+- Monica Sai Chalasani: Frontend, user interface, authentication workflow and application integration.
+- Thirunavukkarasu Palaniappa: PHP backend validation, session security, puzzle logic validation, regression testing and Codd configuration.
+
+The public Codd database connection requires further verification.
